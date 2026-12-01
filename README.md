@@ -214,7 +214,37 @@ python digest.py --only me       # 只跑某个订阅
 
 ---
 
-## 六、macOS / Linux
+## 六、卸载
+
+### Windows
+
+1. **先删定时任务**：双击 `uninstall_schedule.bat`。
+   如果文件已丢失，可以打开「任务计划程序」删除 `PaperDigestWeekly`，或命令行执行：
+
+   ```bat
+   schtasks /Delete /TN "PaperDigestWeekly" /F
+   ```
+
+2. **删除整个文件夹**：`config.toml`、`secrets.toml`、日志都在里面。删除后建议清空回收站，避免授权码文件残留。
+
+3. **可选清理**：
+   - 只想清掉授权码：删除 `secrets.toml` 即可；担心泄露可到邮箱设置里重置 SMTP 授权码。
+   - 如果 Python 只为这个工具安装，可在「设置 → 应用」里卸载 Python。
+   - `requests` 是 Python 公共库，其他项目可能也在用，通常不用卸载。
+
+> 本工具不会写注册表或开机启动项。删掉计划任务和文件夹就算卸载干净。
+
+### macOS / Linux
+
+先运行 `crontab -e` 删除对应的定时行，再删除整个文件夹即可。
+
+### GitHub 上的仓库
+
+只是不再使用的话，**不需要动 GitHub**，删除本地文件夹即可。如果你 fork 了本仓库并想彻底删除，可在仓库 Settings → Danger Zone → Delete this repository（不可恢复）。
+
+---
+
+## 七、macOS / Linux
 
 ```bash
 python3 -m pip install -r requirements.txt
