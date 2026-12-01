@@ -1,0 +1,88 @@
+# ============================================================
+#  每周文献速递 —— 配置示例
+#
+#  一般不需要手动改这个文件：
+#  Windows 双击 setup.bat，macOS/Linux 运行 python setup.py，
+#  向导会问你要关键词和邮箱，自动生成 config.toml。
+#
+#  想手动配置：把本文件复制为 config.toml，改下面的
+#  [search]、[email] 和 [[subscriptions]] 三部分。
+# ============================================================
+
+[search]
+# ---- 期刊（PubMed 缩写，[ta] 精确匹配）----
+# 默认：Cell / Nature / Science 三大刊及主要子刊。
+journals = [
+  # ---- Cell 系 ----
+  "Cell", "Cancer Cell", "Cell Rep", "Cell Metab", "Cell Stem Cell",
+  "Cell Chem Biol", "Cell Host Microbe", "Cell Syst", "Cell Genom",
+  "Cell Rep Med", "Immunity", "Mol Cell", "Dev Cell", "Neuron",
+  "Cell Death Differ", "Med",
+  # ---- Nature 系 ----
+  "Nature", "Nat Med", "Nat Cancer", "Nat Genet", "Nat Cell Biol",
+  "Nat Biotechnol", "Nat Immunol", "Nat Metab", "Nat Commun",
+  "Nat Rev Cancer", "Nat Rev Drug Discov", "Nat Chem Biol",
+  "Nat Struct Mol Biol", "Nat Methods", "Nat Aging", "Nat Neurosci",
+  "Nat Microbiol",
+  # ---- Science 系 ----
+  "Science", "Sci Transl Med", "Sci Adv", "Sci Signal", "Sci Immunol",
+]
+
+# any = 命中任一关键词即推送；all = 必须全部命中
+keyword_mode = "any"
+
+# 回看天数（每周跑一次就用 7）
+lookback_days = 7
+
+# 单封邮件最多几篇
+max_results = 150
+
+# 只看这些文献类型
+pub_types = ["Journal Article", "Review"]
+
+# 排除撤稿、评论、勘误等
+exclude_pub_types = [
+  "Retraction of Publication",
+  "Retraction Notice",
+  "Retracted Publication",
+  "Comment",
+  "Editorial",
+  "Published Erratum",
+  "News",
+]
+
+
+[email]
+# 邮件标题前缀
+subject_prefix = "[文献速递]"
+
+# 某周 0 篇命中时也发一封，方便确认程序还在跑
+send_when_empty = true
+
+
+# ============================================================
+#  订阅：一份配置可以有多个订阅，每人一段。
+#  模板里的关键词只是示例，请换成你自己的英文关键词。
+#  recipients 可多个；留空则使用环境变量 MAIL_TO（一般用不到）。
+# ============================================================
+
+[[subscriptions]]
+name = "me"
+recipients = ["your-email@example.com"]
+keywords = [
+  "matrix stiffness",
+  "mechanotransduction",
+  "single-cell RNA sequencing",
+]
+
+
+# ---- 再加一个人就复制这一段 ----
+# [[subscriptions]]
+# name = "partner-a"
+# recipients = ["partner-a@qq.com"]
+# keywords = ["spatial transcriptomics", "tumor microenvironment"]
+# 可选覆盖项：
+# journals = ["Nature", "Science", "Cell"]
+# lookback_days = 14
+# max_results = 100
+# subject_prefix = "[Partner A 文献速递]"

@@ -1,0 +1,7 @@
+__pycache__/
+*.html
+*.log
+secrets.toml
+config.toml
+.env
+.venv/
